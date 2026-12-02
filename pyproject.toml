@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inferopt-lab"
+version = "0.1.0"
+description = "A reproducible experimental harness for LLM inference optimization"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.6"]
+
+[project.optional-dependencies]
+llm = ["transformers==4.57.1", "accelerate>=1.2,<2", "safetensors>=0.4"]
+quant = ["bitsandbytes>=0.45,<1"]
+modelopt = ["nvidia-modelopt[torch]>=0.29"]
+plot = ["matplotlib>=3.8"]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[project.scripts]
+inferopt = "inferopt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["gpu: requires an NVIDIA CUDA GPU and Triton", "hf: requires transformers but no downloads"]
+
+[tool.ruff]
+line-length = 100
